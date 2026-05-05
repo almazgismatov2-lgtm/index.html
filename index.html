@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="tt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Никахка чакыру</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Montserrat:wght@200;300;500&family=Amiri&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+        :root {
+            --bright-blue: #4A90E2;
+            --soft-blue: #E1F5FE;
+            --dark-text: #1A3C5E;
+            --gold: #D4AF37;
+        }
+
+        body { 
+            margin: 0; 
+            font-family: 'Montserrat', sans-serif; 
+            background-color: var(--soft-blue); 
+            color: var(--dark-text);
+            overflow-x: hidden;
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        /* Общие стили для цветочных углов (имитация через CSS) */
+        .page-wrap {
+            position: relative;
+            max-width: 700px;
+            width: 100%;
+            min-height: 100vh;
+            background-color: white;
+            box-shadow: 0 0 50px rgba(74,144,226,0.1);
+        }
+
+        /* Первый блок: Огромные имена и вступление */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .names {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 12vw, 6rem);
+            font-style: italic;
+            color: var(--bright-blue);
+            margin: 0;
+            font-weight: 400;
+        }
+
+        .h-sub { letter-spacing: 5px; font-weight: 200; font-size: 0.8rem; margin-bottom: 20px; opacity: 0.7; }
+        
+        .divider { width: 50px; height: 1px; background: var(--bright-blue); margin: 30px auto; }
+
+        /* ТЕКСТ СО ВТОРОГО ФОТО */
+        .intro-text-block {
+            margin-top: 40px;
+            padding: 0 20px;
+        }
+
+        .intro-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-style: italic;
+            color: var(--bright-blue);
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+
+        .intro-desc {
+            font-weight: 300;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Блок с текстом (Татарский + Русский) */
+        .section-text {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .tat-main {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-style: italic;
+            color: var(--bright-blue);
+            margin-bottom: 30px;
+        }
+
+        /* Календарь с сердечком */
+        .calendar-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(93, 127, 163, 0.05);
+            display: inline-block;
+            margin-top: 30px;
+            border: 1px solid var(--soft-blue);
+        }
+
+        .month-name { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; margin-bottom: 10px; color: var(--bright-blue); }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; font-size: 1rem; color: #888; }
+        
+        .heart-date { color: var(--bright-blue); font-weight: bold; position: relative; }
+        .heart-date::after { content: '❤'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2.2rem; color: rgba(74,144,226,0.15); z-index: -1; }
+
+        /* Детали (время и место) */
+        .details { padding: 60px 20px; text-align: center; background-color: #F9FBFE; }
+        .big-time { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; color: var(--bright-blue); }
+        .place-name { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--bright-blue); margin-top: 10px; }
+
+        /* Дресс-код */
+        .dress-code { padding: 60px 20px; text-align: center; }
+
+        /* КНОПКА СО ВТОРОГО ФОТО */
+        .confirm-btn {
+            background-color: var(--dark-text);
+            color: white;
+            border: none;
+            padding: 18px 30px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s;
+            margin: 40px auto;
+            display: block;
+            box-shadow: 0 5px 15px rgba(26,60,94,0.3);
+        }
+
+        .confirm-btn:hover { background-color: #0E2235; }
+
+        /* МОДАЛЬНОЕ ОКНО С ПЕРВОГО ФОТО */
+        .modal {
+            display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.5); justify-content: center; align-items: center;
+        }
+
+        .modal-content {
+            background-color: white; padding: 40px; border-radius: 15px; text-align: center; width: 80%; max-width: 400px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2); animation: popIn 0.3s ease;
+        }
+
+        .modal-msg { font-size: 1.3rem; margin-bottom: 30px; color: #2C3E50; }
+        
+        .modal-close {
+            background-color: var(--soft-blue); color: var(--dark-text); border: none; padding: 12px 25px; border-radius: 20px;
+            font-weight: 500; cursor: pointer; transition: background 0.3s;
+        }
+        .modal-close:hover { background-color: #B3E5FC; }
+
+        @keyframes popIn { 0% { transform: scale(0.7); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+        footer { text-align: center; padding: 40px; opacity: 0.5; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+<div class="page-wrap">
+    <header data-aos="fade-up">
+        <div class="h-sub">NIKAH CEREMONY</div>
+        <h1 class="names">Ilnaz & Azalia</h1>
+        <div class="divider"></div>
+        <div style="font-size: 1.2rem; font-weight: 200;">11 . 06 . 2026</div>
+
+        <div class="intro-text-block" data-aos="fade-up" data-aos-delay="200">
+            <div class="intro-title">Этот момент настал!</div>
+            <div class="intro-desc">
+                Совсем скоро состоится день нашего никаха, и мы будем счастливы, если Вы разделите с нами этот чудесный день!
+            </div>
+        </div>
+    </header>
+
+    <section class="section-text">
+        <div class="tat-main" data-aos="fade-up">
+            Без сезне никах туенда <br> көтеп калабыз!
+        </div>
+
+        <p data-aos="fade-up" style="font-weight: 300; line-height: 1.8; max-width: 500px; margin: 0 auto;">
+            Без Аллаһның ризалыгын алып, үзебезнең гаилә тормышыбызны Олуг Никах мәҗлесеннән башларга ниятләдек.
+        </p>
+
+        <div class="calendar-container" data-aos="zoom-in">
+            <div class="month-name">Июнь 2026</div>
+            <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; font-weight: 200; margin-bottom: 5px; font-size: 0.8rem; color: #BBB;">
+                ПН ВТ СР ЧТ ПТ СБ ВС
+            </div>
+            <div class="calendar-grid">
+                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+                <span>8</span><span>9</span><span>10</span><span class="heart-date">11</span><span>12</span><span>13</span><span>14</span>
+                <span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="details">
+        <div data-aos="fade-up">
+            <div style="letter-spacing: 3px; font-size: 0.8rem; opacity: 0.7;">ВРЕМЯ СБОРА</div>
+            <div class="big-time">16:45</div>
+        </div>
+        <div data-aos="fade-up" style="margin-top: 40px;">
+            <div style="letter-spacing: 3px; font-size: 0.8rem; opacity: 0.7;">МЕСТО ПРОВЕДЕНИЯ</div>
+            <div class="place-name">Мечеть «Ирек»</div>
+            <p style="font-weight: 200; font-size: 0.9rem; margin-top: 5px;">Казань, ул. Федосеевская, 5</p>
+        </div>
+    </section>
+
+    <section class="dress-code">
+        <div data-aos="fade-up">
+            <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-style: italic; font-weight: 400; margin-bottom: 20px;">Dress Code</h3>
+            <p><strong>Для женщин:</strong> закрытые платья и платок.</p>
+            <p><strong>Для мужчин:</strong> элегантный костюм и тюбетейка.</p>
+        </div>
+
+        <button class="confirm-btn" onclick="showModal()" data-aos="fade-up">ПОДТВЕРДИТЬ ПРИСУТСТВИЕ</button>
+    </section>
+
+    <footer>ILNAZ & AZALIA | 2026</footer>
+</div>
+
+<div id="confirmModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-msg">
+            <b>Машаллах!</b> <br> <br> Спасибо, мы ждем вас!
+        </div>
+        <button class="modal-close" onclick="closeModal()">Закрыть</button>
+    </div>
+</div>
+
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 1000, once: true });
+
+    function showModal() {
+        document.getElementById('confirmModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('confirmModal').style.display = 'none';
+    }
+
+    // Закрытие окна при клике вне его области
+    window.onclick = function(event) {
+        let modal = document.getElementById('confirmModal');
+        if (event.target == modal) {
+            modal.style.display = 'none';
+        }
+    }
+</script>
+
+</body>
+</html>
